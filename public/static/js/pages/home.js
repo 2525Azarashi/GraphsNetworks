@@ -108,6 +108,17 @@ function cardArt(L) {
     data = { nodes: toNodes(pos, { y1: { color: 'sky' }, y2: { color: 'sky' }, y3: { color: 'sky' }, y4: { color: 'sky' }, x1: { color: 'lemon' }, x2: { color: 'coral' }, x3: { color: 'coral' }, x4: { color: 'coral' }, x5: { color: 'coral' } }), edges: E }
     data.hi = [['y1', 'x2'], ['y2', 'x3'], ['y3', 'x4'], ['y4', 'x5']]
   }
+  else if (L.no === 10) {
+    const pos = {
+      u: [250, 175],
+      a1: [145, 55], a2: [190, 55], a3: [168, 102],
+      b1: [232, 48], b2: [276, 48], b3: [254, 96],
+      c1: [338, 78],
+    }
+    const E = [['a1', 'a2'], ['a2', 'a3'], ['a3', 'a1'], ['b1', 'b2'], ['b2', 'b3'], ['b3', 'b1'], ['u', 'a3'], ['u', 'b3'], ['u', 'c1']]
+    data = { nodes: toNodes(pos, { u: { color: 'lemon' }, a1: { color: 'sky' }, a2: { color: 'sky' }, a3: { color: 'sky' }, b1: { color: 'sky' }, b2: { color: 'sky' }, b3: { color: 'sky' }, c1: { color: 'sky' } }), edges: E }
+    data.hi = [['u', 'b3']]
+  }
   else data = { nodes: [], edges: [] }
   g.load(data, false)
   if (data.hi) data.hi.forEach(([a, b]) => g.edgeClass(a, b, 'hi'))
@@ -137,12 +148,12 @@ export async function render(app) {
   kill.push(heroGraph(stage))
 
   // ---------- marquee ----------
-  const words = ['頂点 Vertex', '辺 Edge', '次数 Degree', '同型 Isomorphism', '握手補題', '部分グラフ', '補グラフ', '完全グラフ Kₙ', '閉路 Cₙ', '2部グラフ', '連結 Connected', '距離 Distance', '木 Tree', '全域木', '連結度 κ(G)', 'ブロック Block', '耳分解 Ear', '内素な道', 'Menger の定理', '縮約 G/X', '多重グラフ', 'オイラー周遊 Euler', '一筆書き', 'Hierholzer', 'ハミルトン閉路 Hamilton', 'Dirac の定理', 'Ore の定理', '閉包 Closure', 'マッチング Matching', '最大マッチング α′(G)', '交互道 Alternating', '増大道 Augmenting', 'Berge の定理', '結婚定理 Hall']
+  const words = ['頂点 Vertex', '辺 Edge', '次数 Degree', '同型 Isomorphism', '握手補題', '部分グラフ', '補グラフ', '完全グラフ Kₙ', '閉路 Cₙ', '2部グラフ', '連結 Connected', '距離 Distance', '木 Tree', '全域木', '連結度 κ(G)', 'ブロック Block', '耳分解 Ear', '内素な道', 'Menger の定理', '縮約 G/X', '多重グラフ', 'オイラー周遊 Euler', '一筆書き', 'Hierholzer', 'ハミルトン閉路 Hamilton', 'Dirac の定理', 'Ore の定理', '閉包 Closure', 'マッチング Matching', '最大マッチング α′(G)', '交互道 Alternating', '増大道 Augmenting', 'Berge の定理', '結婚定理 Hall', '奇成分 odd(G)', 'Tutte の 1-因子定理', 'Tutte 集合', 'Petersen の定理', 'Tutte–Berge 公式', '因子臨界グラフ', '奇耳分解']
   const mq = (alt) => h('div.marquee' + (alt ? '.alt' : ''), { 'aria-hidden': 'true' }, h('div.marquee-track', [...words, ...words].map((w) => h('span', w))))
   app.append(mq(false), mq(true))
 
   // ---------- STATS ----------
-  const nLabs = 51, nThm = 48
+  const nLabs = 57, nThm = 55
   const stat = (v, label, art) => { const b = h('b', '0'); b.dataset.to = v; return h('div.stat.pop', html(art), b, h('span', label)) }
   const stats = h('section.section.wrap#stats-section', { style: { paddingBottom: '40px' } },
     h('div.sec-head', h('h2', kt('Learn by touching.', '', 0, 30), h('span.jp.reveal', '読む前に、さわって分かる')), h('p.reveal', 'すべての定義と定理に、ドラッグ・タップで動かせる「ラボ」がついています。手を動かして “なるほど” を作ろう。')),
@@ -150,7 +161,7 @@ export async function render(app) {
       stat(LECTURES.length, '収録済みの講義回', '<svg viewBox="0 0 90 90"><circle cx="58" cy="32" r="22" fill="#FFE0EA" stroke="#2B2A4C" stroke-width="3"/></svg>'),
       stat(nLabs, 'さわれるラボ', '<svg viewBox="0 0 90 90"><line x1="30" y1="60" x2="62" y2="26" stroke="#2B2A4C" stroke-width="3"/><circle cx="30" cy="60" r="10" fill="#D9F6EE" stroke="#2B2A4C" stroke-width="3"/><circle cx="62" cy="26" r="10" fill="#FFF3CC" stroke="#2B2A4C" stroke-width="3"/></svg>'),
       stat(nThm, '定理・命題・系', '<svg viewBox="0 0 90 90"><rect x="38" y="12" width="40" height="40" rx="10" fill="#ECE6FF" stroke="#2B2A4C" stroke-width="3"/></svg>'),
-      stat(51, '類題クイズ', '<svg viewBox="0 0 90 90"><circle cx="58" cy="32" r="22" fill="#E1F0FF" stroke="#2B2A4C" stroke-width="3"/><text x="58" y="41" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#2B2A4C">?</text></svg>')))
+      stat(58, '類題クイズ', '<svg viewBox="0 0 90 90"><circle cx="58" cy="32" r="22" fill="#E1F0FF" stroke="#2B2A4C" stroke-width="3"/><text x="58" y="41" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#2B2A4C">?</text></svg>')))
   app.append(stats)
   stats.querySelectorAll('.stat').forEach((st) => { st._onin = () => { const b = st.querySelector('b'); const to = +b.dataset.to; tween(1200, (t) => (b.textContent = Math.round(to * t))) } ; st.setAttribute('data-onin', '') })
 

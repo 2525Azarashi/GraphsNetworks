@@ -75,6 +75,16 @@ const N = [
   ['t91', 'Berge 9.1', 9, 'thm', '$M$ が最大マッチング ⟺ $G$ は $M$-増大道を持たない。'],
   ['t92', '結婚定理 9.2', 9, 'thm', '2 部グラフ $G(X,Y)$ が $X$ 被覆マッチングを持つ ⟺ $\\forall U\\subseteq X,\\ |N_G(U)|\\ge|U|$。'],
   ['c921', '系 9.2.1', 9, 'thm', '$G(X,Y)$ が完全マッチングを持つ ⟺ $|X|=|Y|$ かつ Hall の条件。'],
+  ['def-oddc', '奇成分・偶成分', 10, 'def', '位数奇数の連結成分の個数が $\\mathrm{odd}(G)$、偶数が $\\mathrm{even}(G)$。$c(G)=\\mathrm{odd}+\\mathrm{even}$。'],
+  ['def-fac', 'k-因子・Tutte集合', 10, 'def', '$k$-正則全域部分グラフが $k$-因子（1-因子＝完全マッチング）。$\\mathrm{odd}(G-U)>|U|$ なる $U$ が Tutte 集合。'],
+  ['t101', '1-因子定理 10.1', 10, 'thm', 'Tutte：$G$ が完全マッチングを持つ ⟺ $\\forall U\\subseteq V(G),\\ \\mathrm{odd}(G-U)\\le|U|$。'],
+  ['t102', '定理 10.2', 10, 'thm', '$|V(G)|\\equiv |U|+\\mathrm{odd}(G-U)\\pmod 2$。偶数位数の Tutte 集合は $\\mathrm{odd}(G-U)\\ge|U|+2$。'],
+  ['t103', 'Petersen 10.3', 10, 'thm', '橋を持たない連結なキュービックグラフは完全マッチングを持つ。'],
+  ['c1031', '系 10.3.1', 10, 'thm', '橋を持たない連結キュービックグラフは 2-因子（頂点分割する閉路族）を持つ。'],
+  ['t104', 'Tutte–Berge 10.4', 10, 'thm', '$\\alpha\'(G)=(|V(G)|-\\max_U(\\mathrm{odd}(G-U)-|U|))/2$。'],
+  ['def-fc', '因子臨界・奇耳', 10, 'def', '任意の $x$ で $G-x$ が完全マッチングを持つグラフ。奇数長の道・1頂点共有奇閉路が奇耳。'],
+  ['t105', '定理 10.5', 10, 'thm', '$G$ が因子臨界 ⟺ 任意の $U\\ne\\emptyset$ で $\\mathrm{odd}(G-U)+1\\le|U|$。'],
+  ['t106', 'Lovász 10.6', 10, 'thm', '位数 $\\ge3$ の $G$ が因子臨界 ⟺ 奇閉路から奇耳の追加を繰り返して構成できる。'],
 ]
 const L = [
   ['def-g', 'def-iso'], ['def-g', 'def-deg'], ['def-deg', 't11'], ['t11', 'c111'], ['c111', 'c112'], ['c112', 't12'], ['def-deg', 'def-seq'], ['def-iso', 'def-seq'], ['t11', 't13'], ['def-seq', 't13'], ['t13', 'a11'],
@@ -95,20 +105,25 @@ const L = [
   ['def-g', 'def-match'], ['def-sub', 'def-match'], ['def-match', 'def-maxm'], ['def-match', 'def-aug'], ['def-path', 'def-aug'],
   ['def-maxm', 't91'], ['def-aug', 't91'],
   ['def-bip', 't92'], ['def-deg', 't92'], ['t91', 't92'], ['def-aug', 't92'], ['t92', 'c921'], ['def-maxm', 'c921'],
+  ['def-conn', 'def-oddc'], ['def-sub', 'def-fac'], ['def-maxm', 'def-fac'], ['def-oddc', 'def-fac'],
+  ['c921', 't101'], ['def-fac', 't101'], ['def-oddc', 't101'], ['def-oddc', 't102'], ['t102', 't101'],
+  ['t101', 't103'], ['c111', 't103'], ['def-cut', 't103'], ['t103', 'c1031'], ['def-fac', 'c1031'],
+  ['t101', 't104'], ['def-maxm', 't104'],
+  ['def-maxm', 'def-fc'], ['def-ear', 'def-fc'], ['def-fc', 't105'], ['t101', 't105'], ['def-fc', 't106'], ['t46', 't106'],
 ]
-const COL = { 1: PAL.pink, 2: PAL.mint, 3: PAL.sky, 4: PAL.lav, 5: PAL.peach, 6: PAL.lemon, 7: PAL.aqua, 9: PAL.coral }
-const BAND = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 9: 7 }
+const COL = { 1: PAL.pink, 2: PAL.mint, 3: PAL.sky, 4: PAL.lav, 5: PAL.peach, 6: PAL.lemon, 7: PAL.aqua, 9: PAL.coral, 10: PAL.lime }
+const BAND = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4, 6: 5, 7: 6, 9: 7, 10: 8 }
 
 export async function render(app) {
   document.title = '定理マップ — てん と せん'
-  const W = 1800, H = 860
+  const W = 1980, H = 860
   const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': '定理の依存関係マップ' })
   const gL = s('g'), gN = s('g'); svg.append(gL, gN)
   const panel = h('div.map-panel')
   const wrap = h('div.map-wrap', svg,
     h('div.map-legend', h('div.eyebrow', 'Theorem Map'), h('div.ttl', kt('授業そのものが、', '', 200, 50), h('br'), kt('ひとつのグラフ。', '', 600, 50)),
       h('p', '定義（点線）→ 定理（実線）の依存関係。ノードをタップすると内容と “つながり” が光ります。ドラッグもできます。'),
-      h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [1, 2, 3, 4, 5, 6, 7, 9].map((n) => h('span.chip', { style: { fontFamily: 'var(--f-round)' } }, h('i', { style: { background: COL[n] } }), `第${n}回`)))),
+      h('div', { style: { display: 'flex', gap: '8px', flexWrap: 'wrap' } }, [1, 2, 3, 4, 5, 6, 7, 9, 10].map((n) => h('span.chip', { style: { fontFamily: 'var(--f-round)' } }, h('i', { style: { background: COL[n] } }), `第${n}回`)))),
     panel)
   app.append(wrap)
   // positions: initial by lecture band

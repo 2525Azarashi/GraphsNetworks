@@ -34,6 +34,21 @@ function heroArt(L, host) {
     hi = [['y1', 'x2'], ['y2', 'x3'], ['y3', 'x4'], ['y4', 'x5'], ['y5', 'x6']]
     cols = { y1: 'sky', y2: 'sky', y3: 'sky', y4: 'sky', y5: 'sky', x1: 'lemon', x2: 'pink', x3: 'pink', x4: 'pink', x5: 'pink', x6: 'pink' }
   }
+  else if (L.no === 10) {
+    // Odd ear decomposition of a factor-critical graph (C5 + odd ear path + closed C3 ear)
+    pos = {
+      c1: [235, 115], c2: [320, 175], c3: [288, 280], c4: [182, 280], c5: [150, 175],
+      b1: [405, 115], b2: [405, 170], b3: [405, 225], b4: [405, 280],
+      d1: [76, 110], d2: [145, 92],
+    }
+    E = [
+      ['c1', 'c2'], ['c2', 'c3'], ['c3', 'c4'], ['c4', 'c5'], ['c5', 'c1'],
+      ['c1', 'b1'], ['b1', 'b2'], ['b2', 'b3'], ['b3', 'b4'], ['b4', 'c3'],
+      ['c5', 'd1'], ['d1', 'd2'], ['d2', 'c5'], ['c4', 'b3'],
+    ]
+    hi = [['c1', 'c2'], ['c3', 'c4'], ['b1', 'b2'], ['b3', 'b4'], ['d1', 'd2']]
+    cols = { c1: 'lime', c2: 'lime', c3: 'lime', c4: 'lime', c5: 'lemon', b1: 'sky', b2: 'sky', b3: 'sky', b4: 'sky', d1: 'pink', d2: 'pink' }
+  }
   else { pos = { r: [240, 60], a: [140, 150], b: [340, 150], c: [80, 260], d: [190, 270], e: [300, 270], f: [400, 260], g: [240, 350], h: [440, 350] }; E = [['r', 'a'], ['r', 'b'], ['a', 'c'], ['a', 'd'], ['b', 'e'], ['b', 'f'], ['e', 'g'], ['f', 'h']] }
   const ids = Object.keys(pos)
   g.load({ nodes: toNodes(pos, Object.fromEntries(ids.map((id, k) => [id, { color: cols ? cols[id] : PCYCLE[k % 6] }]))), edges: E })
